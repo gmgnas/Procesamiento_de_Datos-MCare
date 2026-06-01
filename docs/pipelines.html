@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipelines - Procesamiento_de_Datos - MCare</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <h1>Procesamiento_de_Datos - MCare</h1>
+
+    <h2>Pipelines de Procesamiento de Datos</h2>
+
+    <p>
+        Los pipelines permiten automatizar el flujo de información desde la recepción
+        de documentos hasta la generación de información para la toma de decisiones.
+    </p>
+
+    <hr>
+
+    <h2>Pipeline 1: Procesamiento OCR</h2>
+
+    <h3>Objetivo</h3>
+
+    <p>
+        Transformar documentos médicos en información estructurada que pueda ser
+        almacenada y consultada desde la base de datos corporativa.
+    </p>
+
+    <h3>Herramientas utilizadas</h3>
+
+    <ul>
+        <li>SharePoint</li>
+        <li>OCR Cloud</li>
+        <li>Procesador JSON</li>
+        <li>SQL Server</li>
+    </ul>
+
+    <h3>Flujo del proceso</h3>
+
+    <pre>
+Documento
+    ↓
+SharePoint
+    ↓
+OCR Cloud
+    ↓
+Archivo JSON
+    ↓
+Base de Datos SQL
+    </pre>
+
+    <h3>Descripción del flujo</h3>
+
+    <ol>
+        <li>El usuario carga un documento médico.</li>
+        <li>El documento se almacena en SharePoint.</li>
+        <li>El OCR analiza el contenido.</li>
+        <li>Se genera un archivo JSON con la información extraída.</li>
+        <li>Los datos se almacenan en SQL Server.</li>
+    </ol>
+
+    <h3>Salida esperada</h3>
+
+    <ul>
+        <li>Diagnóstico.</li>
+        <li>Fecha.</li>
+        <li>Matrícula médica.</li>
+        <li>Facturas.</li>
+        <li>Medicamentos.</li>
+    </ul>
+
+    <h3>Tipo de procesamiento</h3>
+
+    <p><strong>Tiempo Real</strong></p>
+
+    <p>
+        Se requiere disponibilidad inmediata de la información para acelerar la
+        gestión de reintegros.
+    </p>
+
+    <hr>
+
+    <h2>Pipeline 2: Validación Automática de Eventos</h2>
+
+    <h3>Objetivo</h3>
+
+    <p>
+        Verificar automáticamente que la solicitud de reintegro cumpla con las
+        reglas de negocio definidas por MCare.
+    </p>
+
+    <h3>Herramientas utilizadas</h3>
+
+    <ul>
+        <li>SQL Server</li>
+        <li>Stored Procedures</li>
+        <li>Sistema de Eventos</li>
+    </ul>
+
+    <h3>Flujo del proceso</h3>
+
+    <pre>
+Evento
+    ↓
+Validación Automática
+    ↓
+Aprobado / Rechazado
+    </pre>
+
+    <h3>Reglas de validación</h3>
+
+    <ul>
+        <li>Monto reclamado menor o igual a la suma de facturas.</li>
+        <li>Monto reclamado menor o igual al saldo disponible.</li>
+        <li>Documentación completa.</li>
+        <li>Póliza vigente.</li>
+    </ul>
+
+    <h3>Resultados posibles</h3>
+
+    <table border="1" cellpadding="8">
+
+        <tr>
+            <th>Estado</th>
+            <th>Descripción</th>
+        </tr>
+
+        <tr>
+            <td>Aprobado</td>
+            <td>Cumple todas las validaciones.</td>
+        </tr>
+
+        <tr>
+            <td>Requiere Revisión</td>
+            <td>Necesita validación humana.</td>
+        </tr>
+
+        <tr>
+            <td>Rechazado</td>
+            <td>No cumple las reglas de negocio.</td>
+        </tr>
+
+    </table>
+
+    <h3>Tipo de procesamiento</h3>
+
+    <p><strong>Tiempo Real</strong></p>
+
+    <p>
+        La validación debe ejecutarse inmediatamente después de procesar la
+        documentación para evitar demoras en la gestión.
+    </p>
+
+    <hr>
+
+    <h2>Resumen de Pipelines</h2>
+
+    <table border="1" cellpadding="8">
+
+        <tr>
+            <th>Pipeline</th>
+            <th>Entrada</th>
+            <th>Salida</th>
+            <th>Herramientas</th>
+        </tr>
+
+        <tr>
+            <td>OCR</td>
+            <td>Documentos</td>
+            <td>Datos estructurados</td>
+            <td>SharePoint, OCR, JSON, SQL</td>
+        </tr>
+
+        <tr>
+            <td>Validación</td>
+            <td>Eventos</td>
+            <td>Aprobado / Rechazado</td>
+            <td>Sistema de Eventos, SQL</td>
+        </tr>
+
+    </table>
+
+</body>
+
+</html>
